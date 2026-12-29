@@ -1,316 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>RX Player App - Download</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        
-        body {
-            background: #08080C; color: #fff; min-height: 100vh;
-            display: flex; flex-direction: column; align-items: center;
-            justify-content: center; padding: 30px 16px; text-align: center;
-            overflow: hidden;
-        }
-
-        .content-box {
-            background: #14141F; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
-            padding: 24px; max-width: 420px; width: 100%;
-            box-shadow: 0 16px 40px rgba(0,0,0,0.8); position: relative;
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-
-        .lang-toggle {
-            position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 4px 10px;
-            border-radius: 20px; font-size: 11px; font-weight: 700; cursor: pointer;
-            transition: 0.3s; z-index: 10;
-        }
-        .lang-toggle:hover { background: #E50914; border-color: #E50914; }
-
-        .official-badge {
-            display: inline-block; background: rgba(229, 9, 20, 0.15); color: #ff4d5e;
-            border: 1px solid rgba(229, 9, 20, 0.3); padding: 4px 12px; border-radius: 20px;
-            font-size: 11px; font-weight: 800; margin-bottom: 20px;
-            text-transform: uppercase; letter-spacing: 0.5px;
-        }
-
-        .content-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-
-        .media-info { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        
-        .app-logo-wrap {
-            width: 100px; height: 100px; margin: 0 auto 14px; border-radius: 22px;
-            overflow: hidden; box-shadow: 0 8px 24px rgba(229,9,20,0.3); background: #0a0a0f;
-            border: 2px solid rgba(255,255,255,0.1);
-        }
-        .app-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-        
-        h1 { font-size: 22px; font-weight: 900; margin-bottom: 6px; color: #fff; line-height: 1.3; letter-spacing: -0.5px; }
-        p.subtitle { font-size: 13px; color: #9CA3AF; margin-bottom: 0; }
-
-        .action-area { 
-            display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; 
-        }
-
-        /* AD WRAPPER SECTION */
-        .ad-wrapper {
-            position: relative; width: 100%; min-height: 100px;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.2);
-            border-radius: 12px; padding: 10px; overflow: hidden; margin-bottom: 10px;
-        }
-        
-        .ad-click-catcher {
-            position: absolute; inset: 0; z-index: 10; cursor: pointer;
-        }
-        
-        .ad-hint {
-            font-size: 12px; color: #38bdf8; margin-top: 8px; font-weight: 700;
-            pointer-events: none;
-        }
-
-        /* DOWNLOAD SECTION */
-        .download-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            background: #22C55E; color: #fff; padding: 14px 24px; border-radius: 30px;
-            font-size: 16px; font-weight: 800; border: none; cursor: pointer; text-decoration: none;
-            box-shadow: 0 8px 24px rgba(34,197,94,0.4); transition: 0.3s;
-            width: 100%; margin-bottom: 20px; animation: pulse-green 2s infinite;
-        }
-        .download-btn:hover { background: #16a34a; transform: translateY(-2px); }
-        
-        @keyframes pulse-green {
-            0% { box-shadow: 0 0 0 0 rgba(34,197,94, 0.7); }
-            70% { box-shadow: 0 0 0 15px rgba(34,197,94, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(34,197,94, 0); }
-        }
-
-        /* INSTALL GUIDE */
-        .install-guide {
-            text-align: left; background: rgba(255,255,255,0.03); padding: 16px;
-            border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); margin-top: 10px;
-        }
-        .install-guide h3 { 
-            font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 10px; 
-            display: flex; align-items: center; gap: 6px; 
-        }
-        .install-guide h3 i { color: #38bdf8; }
-        .install-guide ol { padding-left: 20px; color: #9CA3AF; font-size: 12.5px; line-height: 1.6; }
-        .install-guide li { margin-bottom: 6px; }
-
-        /* AD OVERLAY (FULLSCREEN) */
-        .ad-overlay {
-            position: fixed; inset: 0; z-index: 999999;
-            background: #000; display: none; flex-direction: column;
-        }
-        .ad-overlay.show { display: flex; }
-        
-        .ad-header {
-            height: 50px; width: 100%; background: #14141F;
-            display: flex; justify-content: flex-end; align-items: center;
-            padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        .close-ad-btn {
-            background: #E50914; color: #fff; border: none;
-            width: 36px; height: 36px; border-radius: 50%;
-            font-size: 18px; cursor: pointer;
-            display: flex; justify-content: center; align-items: center;
-            transition: 0.2s; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-        }
-        .close-ad-btn:hover { background: #b20710; transform: scale(1.1); }
-        
-        #ad-iframe {
-            flex: 1; width: 100%; border: none;
-        }
-
-        @media (min-width: 768px) {
-            .content-box { max-width: 900px; padding: 40px; }
-            .content-grid { grid-template-columns: 280px 1fr; gap: 40px; align-items: center; text-align: left; }
-            .media-info { align-items: flex-start; }
-            .app-logo-wrap { margin: 0 0 20px 0; width: 140px; height: 140px; }
-            h1 { font-size: 32px; margin-bottom: 10px; }
-            p.subtitle { font-size: 16px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RX Player App - Features, Install Guide and Download</title>
+<meta name="description" content="About the RX Player app, how to install the APK and where to download it.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0e0f14; color: #d9dae0; font: 18px/1.75 'Source Serif 4', Georgia, serif; }
+.page { max-width: 680px; margin: 0 auto; padding: 16px 18px 60px; }
+header { display: flex; justify-content: space-between; align-items: center; font-family: Inter, sans-serif; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: #fff; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+button { font-family: Inter, sans-serif; cursor: pointer; }
+#lang { background: none; color: #fff; border: 1px solid #454756; border-radius: 20px; padding: 4px 14px; }
+h1, h2 { font-family: Inter, sans-serif; color: #fff; line-height: 1.3; }
+h1 { font-size: clamp(26px, 6vw, 38px); margin: 20px 0 14px; }
+h2 { font-size: 21px; margin: 8px 0; }
+ol { padding-left: 22px; }
+.ad { margin: 26px auto; width: 300px; max-width: 100%; text-align: center; }
+.ad small { display: block; font: 500 11px Inter, sans-serif; color: #777a88; }
+.ad-box { height: 250px; overflow: hidden; background: #171922; }
+.ad-box iframe { border: 0; width: 100%; height: 100%; }
+.get { text-align: center; border-top: 3px solid #e50914; padding-top: 22px; margin-top: 34px; font-family: Inter, sans-serif; }
+.get p { margin-bottom: 14px; }
+.btn { display: inline-block; width: 100%; max-width: 340px; padding: 15px; border: 0; border-radius: 8px; font: 800 16px Inter, sans-serif; text-decoration: none; }
+#robot { background: #fff; color: #14141f; }
+#apk { background: #22c55e; color: #06210f; }
+[hidden] { display: none !important; }
+</style>
 </head>
 <body>
-
-    <!-- MAIN CONTENT -->
-    <div class="content-box" id="app-box">
-        <button id="lang-toggle" class="lang-toggle">हिंदी</button>
-        <div class="official-badge" data-i18n="official_page">Official App Page</div>
-
-        <div class="content-grid">
-            <!-- Left Column: App Info -->
-            <div class="media-info">
-                <div class="app-logo-wrap">
-                    <img id="app-logo" src="https://res.cloudinary.com/du9nysbwl/image/upload/v1788457070/rxplayerlogo_ppyvfr.jpg" alt="App Logo">
-                </div>
-                <h1 id="app-title" data-i18n="app_title">RX Player App</h1>
-                <p class="subtitle" data-i18n="app_subtitle">Experience the fastest & ad-free streaming!</p>
-            </div>
-
-            <!-- Right Column: Action Area -->
-            <div class="action-area">
-                
-                <!-- STEP 1: BANNER AD (Initial State) -->
-                <div id="step-ad" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-                    <div class="ad-wrapper">
-                        <!-- Ad Script provided by you -->
-                        <script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/5a28c3ec89e81f290c390f0aeb473a2f"></script>
-                        <div id="container-5a28c3ec89e81f290c390f0aeb473a2f"></div>
-                        
-                        <!-- Invisible layer to catch click and prevent default ad redirection -->
-                        <div class="ad-click-catcher" onclick="showAdOverlay()"></div>
-                    </div>
-                    <span class="ad-hint" data-i18n="click_ad_hint">👆 Click the Ad above to Unlock Download</span>
-                </div>
-
-                <!-- STEP 2: DOWNLOAD & GUIDE (Hidden Initially) -->
-                <div id="step-download" style="width: 100%; display: none; flex-direction: column; align-items: center;">
-                    
-                    <!-- APK Download Link -->
-                    <!-- Agar aapke paas direct link hai toh yahan daalein -->
-                    <a href="Rx Player.apk" download="Rx Player.apk" class="download-btn" id="final-download-btn">
-                        <i class="fas fa-download"></i> <span data-i18n="download_btn">Download Rx Player.apk</span>
-                    </a>
-                    
-                    <div class="install-guide">
-                        <h3><i class="fas fa-info-circle"></i> <span data-i18n="install_title">Installation Guide</span></h3>
-                        <ol>
-                            <li data-i18n="step1">Tap the Download button to download the APK.</li>
-                            <li data-i18n="step2">Open the downloaded APK file.</li>
-                            <li data-i18n="step3">If prompted, enable 'Install from Unknown Sources' in your device settings.</li>
-                            <li data-i18n="step4">Tap 'Install' and enjoy RX Player!</li>
-                        </ol>
-                    </div>
-                </div>
-
-            </div>
+<main class="page">
+    <header>
+        <div class="brand">
+            <img src="https://res.cloudinary.com/du9nysbwl/image/upload/v1788457070/rxplayerlogo_ppyvfr.jpg" alt="">
+            RX Player
         </div>
-    </div>
+        <button id="lang" type="button">हिंदी</button>
+    </header>
 
-    <!-- FULL SCREEN AD OVERLAY -->
-    <div id="ad-overlay" class="ad-overlay">
-        <div class="ad-header">
-            <button class="close-ad-btn" onclick="closeAdAndShowDownload()" title="Close Ad">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        <iframe id="ad-iframe" src="" allow="autoplay; fullscreen"></iframe>
-    </div>
+    <div class="ad"></div>
 
-    <script>
-        /* =========================================================
-           1. CONFIG & TRANSLATIONS
-           ========================================================= */
-        let currentLang = 'en';
-        
-        const translations = {
-            en: {
-                official_page: "Official App Page",
-                app_title: "RX Player App",
-                app_subtitle: "Experience the fastest & ad-free streaming!",
-                click_ad_hint: "👆 Click the Ad above to Unlock Download",
-                download_btn: "Download Rx Player.apk",
-                install_title: "Installation Guide",
-                step1: "Tap the Download button to download the APK.",
-                step2: "Open the downloaded APK file.",
-                step3: "If prompted, enable 'Install from Unknown Sources' in your device settings.",
-                step4: "Tap 'Install' and enjoy RX Player!"
-            },
-            hi: {
-                official_page: "आधिकारिक ऐप पेज",
-                app_title: "RX Player ऐप",
-                app_subtitle: "सबसे तेज़ और विज्ञापन-मुक्त स्ट्रीमिंग का अनुभव करें!",
-                click_ad_hint: "👆 डाउनलोड अनलॉक करने के लिए ऊपर दिए विज्ञापन पर क्लिक करें",
-                download_btn: "RX Player.apk डाउनलोड करें",
-                install_title: "इंस्टॉलेशन गाइड",
-                step1: "APK डाउनलोड करने के लिए डाउनलोड बटन पर टैप करें।",
-                step2: "डाउनलोड की गई APK फाइल को खोलें।",
-                step3: "यदि पूछा जाए, तो अपनी डिवाइस सेटिंग्स में 'अज्ञात स्रोतों से इंस्टॉल करें' को चालू करें।",
-                step4: "'इंस्टॉल' पर टैप करें और RX Player का आनंद लें!"
-            }
-        };
+    <article>
+        <h1 data-hi="RX Player ऐप: फीचर्स, इंस्टॉल करने का तरीका और डाउनलोड">RX Player app: features, install steps and download</h1>
+        <p data-hi="RX Player ऐप आपके फ़ोन पर फ़िल्में और सीरीज़ खोजने और देखने के लिए बनाया गया है। इस पोस्ट में ऐप के बारे में जानकारी और डाउनलोड का तरीका दिया गया है।">RX Player is made for finding and watching movies and series on your phone. This post explains what the app does and how to get it.</p>
 
-        function setLanguage(lang) {
-            currentLang = lang;
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang][key]) el.textContent = translations[lang][key];
-            });
-            
-            const toggleBtn = document.getElementById('lang-toggle');
-            if(toggleBtn) toggleBtn.textContent = lang === 'en' ? 'हिंदी' : 'English';
-        }
+        <div class="ad"></div>
 
-        document.getElementById('lang-toggle').addEventListener('click', () => {
-            setLanguage(currentLang === 'en' ? 'hi' : 'en');
+        <h2 data-hi="ऐप में क्या मिलता है">What you get in the app</h2>
+        <p data-hi="हर टाइटल के साथ साल, रेटिंग, अवधि और जॉनर दिखता है। सीरीज़ में सीज़न और एपिसोड आसानी से चुने जा सकते हैं।">Each title shows its year, rating, runtime and genre. For series, you can pick the season and episode in a couple of taps.</p>
+
+        <div class="ad"></div>
+
+        <h2 data-hi="शेयर करना आसान">Easy sharing</h2>
+        <p data-hi="कोई टाइटल पसंद आए तो Share बटन से उसका लिंक अपने दोस्तों को भेज सकते हैं।">If you like a title, use the Share button to send its link to your friends.</p>
+
+        <div class="ad"></div>
+
+        <h2 data-hi="इंस्टॉल कैसे करें">How to install</h2>
+        <ol>
+            <li data-hi="नीचे से APK डाउनलोड करें।">Download the APK below.</li>
+            <li data-hi="डाउनलोड की गई फ़ाइल खोलें।">Open the downloaded file.</li>
+            <li data-hi="पूछे जाने पर इस इंस्टॉल के लिए 'Unknown sources' की अनुमति दें, बाद में बंद कर दें।">If asked, allow “Unknown sources” for this install, then turn it off again.</li>
+            <li data-hi="Install पर टैप करें।">Tap Install.</li>
+        </ol>
+    </article>
+
+    <div class="ad"></div>
+
+    <section class="get">
+        <h2 data-hi="डाउनलोड करने के लिए क्लिक करें">Click to download</h2>
+        <p data-hi="पहले बताएँ कि आप रोबोट नहीं हैं। विज्ञापन पर क्लिक करना ज़रूरी नहीं है।">First confirm you’re not a robot. You don’t need to click any ad.</p>
+        <button id="robot" class="btn" type="button" data-hi="मैं रोबोट नहीं हूँ">I’m not a robot</button>
+        <a id="apk" class="btn" href="Rx%20Player.apk" download="Rx Player.apk" hidden data-hi="APK डाउनलोड करें">Download APK</a>
+    </section>
+</main>
+
+<script>
+    const AD_ID = '5a28c3ec89e81f290c390f0aeb473a2f';
+    const tag = 'scr' + 'ipt';
+
+    function loadAd(slot) {
+        const frame = document.createElement('iframe');
+        frame.title = 'Advertisement';
+        frame.scrolling = 'no';
+        frame.srcdoc = `<base target="_blank"><style>body{margin:0}</style>
+<${tag} async data-cfasync="false" src="https://bancadeltempoidea.org/21/${AD_ID}"></${tag}>
+<div id="container-${AD_ID}"></div>`;
+        slot.appendChild(frame);
+    }
+
+    // screen ke paas aane par hi ad load hota hai
+    const watcher = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            watcher.unobserve(entry.target);
+            loadAd(entry.target);
         });
+    }, { rootMargin: '200px' });
 
-        // Initialize language
-        setLanguage('en');
+    document.querySelectorAll('.ad').forEach(ad => {
+        ad.innerHTML = '<small>Advertisement</small><div class="ad-box"></div>';
+        watcher.observe(ad.querySelector('.ad-box'));
+    });
 
-        /* =========================================================
-           2. AD OVERLAY & DOWNLOAD LOGIC
-           ========================================================= */
-        
-        // 1. Show Ad Overlay
-        function showAdOverlay() {
-            const overlay = document.getElementById('ad-overlay');
-            const iframe = document.getElementById('ad-iframe');
-            
-            // Set the destination link inside the overlay iframe
-            iframe.src = 'https://uplcm.com/4/10362569';
-            
-            // Show overlay
-            overlay.classList.add('show');
-        }
+    document.getElementById('robot').addEventListener('click', function () {
+        this.hidden = true;
+        document.getElementById('apk').hidden = false;
+    });
 
-        // 2. Close Ad & Show Download
-        function closeAdAndShowDownload() {
-            const overlay = document.getElementById('ad-overlay');
-            const iframe = document.getElementById('ad-iframe');
-
-            // Hide overlay and stop ad loading
-            overlay.classList.remove('show');
-            iframe.src = '';
-
-            // Hide Ad Banner
-            document.getElementById('step-ad').style.display = 'none';
-            
-            // Show Download Section
-            document.getElementById('step-download').style.display = 'flex';
-            
-            // Refresh translations for newly visible section
-            setLanguage(currentLang); 
-        }
-
-        // 3. Force Download Logic
-        document.getElementById('final-download-btn').addEventListener('click', function(e) {
-            const url = this.getAttribute('href');
-            
-            // Agar file name local hai (same folder me), toh default download trigger hoga
-            if(url === 'Rx Player.apk') {
-                return; 
-            }
-            
-            // Agar aapne yahan koi external URL daala hai, toh force download hoga
-            e.preventDefault();
-            const link = document.createElement('a');
-            link.href = url;
-            link.setAttribute('download', 'Rx Player.apk');
-            link.setAttribute('target', '_blank');
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+    let hindi = false;
+    document.getElementById('lang').addEventListener('click', function () {
+        hindi = !hindi;
+        document.querySelectorAll('[data-hi]').forEach(el => {
+            if (!el.dataset.en) el.dataset.en = el.textContent;
+            el.textContent = hindi ? el.dataset.hi : el.dataset.en;
         });
-    </script>
-    <script data-cfasync="false" src="https://bancadeltempoidea.org/14/9012f17a2238342220c48d9f207465e8"></script>
+        this.textContent = hindi ? 'English' : 'हिंदी';
+    });
+</script>
+<script data-cfasync="false" src="https://bancadeltempoidea.org/14/9012f17a2238342220c48d9f207465e8"></script>
 </body>
 </html>
