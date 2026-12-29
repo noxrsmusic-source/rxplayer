@@ -8,7 +8,7 @@
       const bait = document.createElement('div');
       bait.className = 'adsbox ad-banner ad-placement textads banner-ads pub_300x250';
       bait.style.cssText = 'position:absolute;left:-9999px;width:300px;height:250px';
-      document.body.appendChild(bait);
+      document.documentElement.appendChild(bait); // body ke bahar, taki gate-hide CSS ise na chhupaye
       setTimeout(() => {
         const s = getComputedStyle(bait);
         const hidden = !bait.offsetHeight || s.display === 'none' || s.visibility === 'hidden';
