@@ -1,8 +1,6 @@
 (function () {
-  // apne ad network ke script URLs yahan rakho
-  const AD_URLS = [
-    'https://bancadeltempoidea.org/14/9012f17a2238342220c48d9f207465e8'
-  ];
+  // bharosemand ad URL: har ad blocker ise rokta hai, bina blocker ke ye khulta hai
+  const TEST_URL = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
 
   // cosmetic blocking: ad jaisa dikhne wala nakli box hide hua ya nahi
   function baitHidden() {
@@ -49,8 +47,9 @@
   }
 
   async function check() {
-    const results = await Promise.all([baitHidden(), ...AD_URLS.map(requestBlocked)]);
-    if (results.some(Boolean)) showPopup();
+    const [bait, request] = await Promise.all([baitHidden(), requestBlocked(TEST_URL)]);
+    console.log('page-check:', { baitHidden: bait, requestBlocked: request });
+    if (bait || request) showPopup();
     else document.getElementById('gate-hide')?.remove();
   }
 
